@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance System</title>
+</head>
+<body>
+  <h1>📌 Attendance Management</h1>
+  <h3>Date: {{ today }}</h3>
+
+  <!-- Add Student -->
+  <h2>➕ Add Student</h2>
+  <form method="POST">
+    <input type="text" name="name" placeholder="Student Name" required>
+    <input type="text" name="roll_no" placeholder="Roll No" required>
+    <button type="submit">Add Student</button>
+  </form>
+
+  <!-- Student List -->
+  <h2>👨‍🎓 Student List</h2>
+  <table border="1" cellpadding="10">
+    <tr>
+      <th>Roll No</th>
+      <th>Name</th>
+      <th>Status</th>
+      <th>Last Updated</th>
+      <th>Action</th>
+    </tr>
+    {% for s in students %}
+    {% set rec = attendance_dict[s.id] %}
+    <tr>
+      <td>{{ s.roll_no }}</td>
+      <td>{{ s.name }}</td>
+      <td>{{ rec.status }}</td>
+      <td>{{ rec.time.strftime("%H:%M:%S") if rec.time else '-' }}</td>
+      <td>
+        <a href="{{ url_for('mark_attendance', student_id=s.id, status='Present') }}">✅ Present</a> |
+        <a href="{{ url_for('mark_attendance', student_id=s.id, status='Absent') }}">❌ Absent</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

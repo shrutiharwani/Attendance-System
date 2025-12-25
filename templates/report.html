@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>📊 Attendance Report</header>
+<div class="container">
+   <table>
+<tr>
+    <th>Student</th>
+    <th>Roll No</th>
+    <th>Date</th>
+    <th>Status</th>
+    <th>Time</th>
+</tr>
+{% for record in records %}
+<tr>
+    <td>{{ record.student.name }}</td>
+    <td>{{ record.student.roll_no }}</td>
+    <td>{{ record.date }}</td>
+    <td style="color: {{ 'green' if record.status=='Present' else 'red' }}">{{ record.status }}</td>
+    <td>{{ record.time.strftime("%H:%M:%S") }}</td>
+</tr>
+{% endfor %}
+</table>
+
+    <p><a href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a></p>
+</div>
+</body>
+</html>

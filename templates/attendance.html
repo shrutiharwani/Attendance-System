@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance</title>
+</head>
+<body>
+    <h1>Attendance Records</h1>
+    <ul>
+        {% for record in attendance_records %}
+            <li>{{ record.timestamp }}</li>
+        {% endfor %}
+    </ul>
+    <form method="POST" action="{{ url_for('routes.mark_attendance') }}">
+        <button type="submit">Mark Attendance</button>
+    </form>
+    <a href="{{ url_for('routes.logout') }}"><h3>Logout</h3></a>
+</body>
+</html>
